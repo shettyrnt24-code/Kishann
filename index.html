@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chutiyaa Ho Tummm 🫵🏻</title>
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8e6b 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: white;
+            padding: 20px;
+        }
+
+        .container {
+            text-align: center;
+            max-width: 800px;
+            z-index: 10;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 60px 40px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            margin: 20px;
+            border: 4px solid #ffd700;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(5px);
+        }
+
+        h1 {
+            font-size: 5rem;
+            margin-bottom: 30px;
+            color: #ffd700;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);
+            font-weight: 700;
+            font-family: 'Comic Neue', cursive;
+            letter-spacing: 2px;
+        }
+
+        .message {
+            font-size: 3rem;
+            line-height: 1.7;
+            margin-bottom: 40px;
+            color: white;
+            font-weight: 700;
+            padding: 0 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .pointing-emoji {
+            font-size: 5rem;
+            display: inline-block;
+            margin: 0 15px;
+            animation: point 2s infinite ease-in-out;
+            filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.8));
+        }
+
+        .signature {
+            margin-top: 40px;
+            color: #ffd700;
+            font-size: 2rem;
+            font-family: 'Comic Neue', cursive;
+            font-weight: 600;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+
+        /* Laughing emojis falling from sides */
+        .emojis-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .emoji {
+            position: absolute;
+            font-size: 40px;
+            animation: fall linear forwards;
+            text-shadow: 0 0 8px rgba(255, 215, 0, 0.8);
+            opacity: 0.9;
+        }
+
+        .emoji-left {
+            left: -50px;
+            animation-name: fallFromLeft;
+        }
+
+        .emoji-right {
+            right: -50px;
+            animation-name: fallFromRight;
+        }
+
+        @keyframes fallFromLeft {
+            0% {
+                transform: translateX(-100px) translateY(-100px) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateX(calc(100vw + 100px)) translateY(calc(100vh + 100px)) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes fallFromRight {
+            0% {
+                transform: translateX(100px) translateY(-100px) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateX(calc(-100vw - 100px)) translateY(calc(100vh + 100px)) rotate(-360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes point {
+            0%, 100% { transform: scale(1) translateX(0); }
+            25% { transform: scale(1.2) translateX(-5px); }
+            50% { transform: scale(1.3) translateX(5px); }
+            75% { transform: scale(1.2) translateX(-5px); }
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 3.5rem;
+            }
+            
+            .message {
+                font-size: 2.2rem;
+            }
+            
+            .container {
+                padding: 40px 25px;
+            }
+            
+            .pointing-emoji {
+                font-size: 3.5rem;
+            }
+            
+            .signature {
+                font-size: 1.5rem;
+            }
+            
+            .emoji {
+                font-size: 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2.8rem;
+            }
+            
+            .message {
+                font-size: 1.8rem;
+            }
+            
+            .container {
+                padding: 30px 20px;
+            }
+            
+            .pointing-emoji {
+                font-size: 2.8rem;
+            }
+            
+            .signature {
+                font-size: 1.3rem;
+            }
+            
+            .emoji {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="emojis-container" id="emojisContainer"></div>
+    
+    <div class="container">
+        <h1>Chutiyaa Ho Tummm</h1>
+        <div class="message">
+            You're such a fool! <span class="pointing-emoji">🫵🏻</span>
+        </div>
+        <div class="signature">- No apologies, just facts!</div>
+    </div>
+
+    <script>
+        // Create laughing emojis falling from sides
+        function createEmoji() {
+            const emoji = document.createElement('div');
+            emoji.classList.add('emoji');
+            
+            // Randomly choose left or right side
+            const isLeft = Math.random() > 0.5;
+            emoji.classList.add(isLeft ? 'emoji-left' : 'emoji-right');
+            
+            // Use laughing emoji
+            emoji.innerHTML = '😂';
+            
+            // Random starting position from top
+            const top = Math.random() * 30; // Start from top 30% of screen
+            emoji.style.top = `${top}vh`;
+            
+            // Random size
+            const size = Math.random() * 40 + 30;
+            emoji.style.fontSize = `${size}px`;
+            
+            // Random animation duration
+            const duration = Math.random() * 8 + 5;
+            emoji.style.animationDuration = `${duration}s`;
+            
+            // Random delay
+            const delay = Math.random() * 5;
+            emoji.style.animationDelay = `${delay}s`;
+            
+            document.getElementById('emojisContainer').appendChild(emoji);
+            
+            // Remove emoji after animation completes
+            setTimeout(() => {
+                if (emoji.parentNode) {
+                    emoji.parentNode.removeChild(emoji);
+                }
+            }, (duration + delay) * 1000);
+        }
+        
+        // Create emojis at intervals
+        setInterval(createEmoji, 400);
+        
+        // Create initial emojis
+        for (let i = 0; i < 15; i++) {
+            setTimeout(createEmoji, i * 300);
+        }
+    </script>
+</body>
+</html>
